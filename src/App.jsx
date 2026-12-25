@@ -232,7 +232,6 @@ function App() {
           <div><Medal/><b>650+</b><span>LeetCode problems</span></div>
           <div><Trophy/><b>1618</b><span>Maximum rating</span></div>
           <div><Award/><b>Reliance</b><span>Foundation Scholar '23</span></div>
-          <div><Cloud/><b>GCP</b><span>Data Engineer Pro</span></div>
         </Reveal>
       </section>
 
