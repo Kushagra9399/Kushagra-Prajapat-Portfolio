@@ -6,24 +6,20 @@ import {
   MapPin, BriefcaseBusiness, GraduationCap, Award
 } from 'lucide-react'
 
-const projects = [
-  { no:'01', title:'Privacy Browser Agent', type:'AI / Security', desc:'Browser-side PII protection and agentic workflows that redact sensitive data before model reasoning.', tags:['ONNX','WebGPU','FastAPI','LangGraph'], github:'https://github.com/Kushagra9399/Privacy_Browser_Extension', accent:'pink' },
-  { no:'02', title:'Agentic Commerce', type:'AI / Commerce', desc:'A tool-calling shopping agent with human approval gates and a controlled checkout flow.', tags:['Groq','pgvector','Razorpay','RAG'], github:'https://github.com/Kushagra9399/AI-Commerce-Agent', accent:'yellow' },
-  { no:'03', title:'MindGrade AI', type:'Systems / EdTech', desc:'Concurrent AI evaluation pipelines with bounded workers, retries and model fallback.', tags:['Gemini','AWS Bedrock','Python','Docker'], github:'https://github.com/Kushagra9399/MindGrade_AI', accent:'blue' },
-  { no:'04', title:'Court Judgement Retrieval', type:'Search / NLP', desc:'Semantic retrieval experiments for legal documents and court judgements.', tags:['RAG','Embeddings','Search','Python'], github:'https://github.com/Kushagra9399/Court_Judgement', accent:'green' },
-]
-
 const achievements = [
   ['01','AgentX','Hackathon Winner'],['02','3×','Unstop Winner'],
   ['03','Top 70','of 70,000 — FinTech Olympiad'],['04','Top 200','Kaggle Road Accident Risk'],
 ]
+
+import Showcase from './Showcase'
+import Skills from './Skills'
+import { Typer, Backdrop } from './Fx'
 
 function Reveal({children, className=''}) {
   return <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>
 }
 
 function App() {
-  const [active, setActive] = useState(0)
   const [copied, setCopied] = useState(false)
   const [time, setTime] = useState('')
   const { scrollYProgress } = useScroll()
@@ -42,10 +38,11 @@ function App() {
   return <>
     <motion.div className="progress" style={{scaleX:progress}} />
     <div className="grain" />
+    <Backdrop />
 
     <nav className="nav">
       <a className="brand" href="#top" aria-label="Go to top">
-        <img src="/portfolio_logo.jpg" alt="KP"/><span>KP<span className="brand-dot">.</span></span>
+        <img src="/logo.svg" alt="KP"/><span>KP<span className="brand-dot">.</span></span>
       </a>
       <div className="nav-links">
         <a href="#work">Work</a><a href="#experience">About</a><a href="#achievements">Proof</a>
@@ -60,7 +57,7 @@ function App() {
           <motion.div className="availability" initial={{y:-12,opacity:0}} animate={{y:0,opacity:1}} transition={{delay:.2}}>
             <span className="pulse"/> Available for opportunities <span className="time">· {time}</span>
           </motion.div>
-          <h1><span>I build</span><br/><em>intelligent systems.</em></h1>
+          <h1><span>I build</span><br/><Typer /></h1>
           <p className="hero-lead">AI & backend engineer turning complex ideas into fast, reliable, and human-aware products.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#work">Explore my work <ArrowUpRight size={18}/></a>
@@ -80,27 +77,18 @@ function App() {
         </div>
       </section>
 
-      <div className="ticker" aria-label="Skills"><div>{['PYTHON','LANGGRAPH','RAG','FASTAPI','POSTGRESQL','AWS','DOCKER','SYSTEMS'].map(s=><span key={s}>{s}<b>✦</b></span>)}</div></div>
+      <div className="ticker" aria-label="Skills"><div>{[
+        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER'
+      ].map((skill, index) => <span key={`first-${skill}-${index}`}>{skill}<b>✦</b></span>).concat([
+        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER'
+      ].map((skill, index) => <span key={`second-${skill}-${index}`} aria-hidden="true">{skill}<b>✦</b></span>))}</div></div>
 
       <section className="section work" id="work">
         <Reveal className="section-heading"><span>01 / SELECTED WORK</span><h2>Built to solve.<br/><em>Designed to scale.</em></h2></Reveal>
-        <div className="project-layout">
-          <div className="project-tabs">
-            {projects.map((p,i)=><button key={p.no} className={active===i?'active':''} onMouseEnter={()=>setActive(i)} onClick={()=>setActive(i)}>
-              <span>{p.no}</span><div><small>{p.type}</small><strong>{p.title}</strong></div><ArrowUpRight/>
-            </button>)}
-          </div>
-          <motion.article key={active} className={`project-card ${projects[active].accent}`} initial={{opacity:.4,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35}}>
-            <div className="project-card-top"><span>CASE STUDY / {projects[active].no}</span><Code2/></div>
-            <div className="terminal">
-              <div className="terminal-bar"><i/><i/><i/><span>system_output.py</span></div>
-              <div className="terminal-body"><small>kushagra@portfolio $</small><code>run {projects[active].title.toLowerCase().replaceAll(' ','_')}</code><br/><br/><span className="ok">✓</span> system initialized<br/><span className="ok">✓</span> pipeline connected<br/><span className="ok">✓</span> ready for inference<em className="cursor">_</em></div>
-            </div>
-            <div className="project-info"><p>{projects[active].desc}</p><div className="tags">{projects[active].tags.map(t=><span key={t}>{t}</span>)}</div></div>
-            <a className="project-link" href={projects[active].github} target="_blank" rel="noreferrer"><Code2 size={18}/> View source <ExternalLink size={15}/></a>
-          </motion.article>
-        </div>
+        <Showcase />
       </section>
+
+      <Skills />
 
       <section className="section experience" id="experience">
         <Reveal className="section-heading"><span>02 / EXPERIENCE</span><h2>Where code met<br/><em>real-world impact.</em></h2></Reveal>
@@ -130,7 +118,7 @@ function App() {
       </section>
     </main>
 
-    <footer><a className="brand" href="#top"><img src="/portfolio_logo.jpg" alt="KP"/><span>KP.</span></a><p>© 2026 Kushagra Prajapat</p><div><a href="https://github.com/Kushagra9399">GitHub</a><a href="https://www.linkedin.com/in/kushagra-prajapat-93107b271/">LinkedIn</a><a href="https://leetcode.com/u/Kushagra_Prajapat/">LeetCode</a></div></footer>
+    <footer><a className="brand" href="#top"><img src="/logo.svg" alt="KP"/><span>KP.</span></a><p>© 2026 Kushagra Prajapat</p><div><a href="https://github.com/Kushagra9399">GitHub</a><a href="https://www.linkedin.com/in/kushagra-prajapat-93107b271/">LinkedIn</a><a href="https://leetcode.com/u/Kushagra_Prajapat/">LeetCode</a></div></footer>
   </>
 }
 
