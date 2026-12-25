@@ -65,7 +65,7 @@ function Card({p, live}) {
   useEffect(() => {
     if (!live) { setT(0); return }
     setT(0)
-    const id = setInterval(() => setT(v => Math.min(v+1,end)), 24)
+    const id = setInterval(() => setT(v => Math.min(v+1,end)), 10)
     return () => clearInterval(id)
   },[live,end,p.inspect,p.terminal])
 
@@ -80,18 +80,18 @@ function Card({p, live}) {
 
   const visibleOutput = outputVisible.split('\n').map((line, lineIndex) => {
     const match = line.match(/^([^\n]*?)( {2,})(.*)$/)
-    return <div className="term-output-line" key={lineIndex}>{match
+    return <span className="term-output-line" key={lineIndex}>{match
       ? <><span className="term-label">{match[1]}</span><span className="term-value">{match[2]}{match[3]}</span></>
-      : <span className="term-value">{line}</span>}</div>
+      : <span className="term-value">{line}</span>}</span>
   })
 
   return <article className="card">
-    <div className={`term ${p.title === 'Agentic BI' ? 'term-tall' : ''}`}>
+    <div className="term">
       <div className="term-chrome" aria-hidden="true"><i/><i/><i/><span>kushagra@portfolio: ~</span></div>
       <pre><span>{visiblePrompt}</span>{t > promptLength && <><br/>{visibleOutput}</>}<i className="term-cursor" /></pre>
     </div>
     <div className="screen">
-      {!ready ? <span>booting…</span> : p.loom
+      {p.loom
         ? <iframe src={`https://www.loom.com/embed/${p.loom}`} title={`${p.title} demo`} allow="fullscreen" allowFullScreen/>
         : <span>Demo video coming soon</span>}
     </div>
