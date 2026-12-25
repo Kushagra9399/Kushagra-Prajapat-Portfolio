@@ -38,7 +38,7 @@ const projects = [
     cmd:'agentic_bi', 
     shots:[], 
     desc:'Eight LangGraph agents turn natural-language questions into SQL and charts, with validation and error handling.', 
-    tags:['Python','LangGraph','FastAPI','SQL','DuckDB','SQL views','Webhooks','Docker', 'SQLlite','Caching','Agent Orchestration'], 
+    tags:['Python','LangGraph','FastAPI','SQL','DuckDB','SQL views','Webhooks','Docker', 'SQLite','Caching','Agent Orchestration'], 
     deploy:'Docker Compose setup for the FastAPI version'
   },
 ]
