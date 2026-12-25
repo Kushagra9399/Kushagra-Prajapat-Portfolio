@@ -7,8 +7,10 @@ import {
 } from 'lucide-react'
 
 const achievements = [
-  ['01','AgentX','Hackathon Winner'],['02','3×','Unstop Winner'],
-  ['03','Top 70','of 70,000 — FinTech Olympiad'],['04','Top 200','Kaggle Road Accident Risk'],
+  ['01','AgentX','Hackathon Winner'],
+  ['02','3×','Unstop Winner'],
+  ['03','Top 70','National Finalist, FinTech Olympiad 2025 (of 70,000)'],
+  ['04','Top 200','Kaggle ML prediction: Road Accident Risk'],
 ]
 
 import Showcase from './Showcase'
@@ -93,9 +95,76 @@ function App() {
       <section className="section experience" id="experience">
         <Reveal className="section-heading"><span>02 / EXPERIENCE</span><h2>Where code met<br/><em>real-world impact.</em></h2></Reveal>
         <div className="timeline">
-          <Reveal className="timeline-item"><div className="timeline-meta"><BriefcaseBusiness/><span>2026 — PRESENT</span></div><div><small>PARALLEL MINDS</small><h3>GenAI Intern</h3><p>Cut memory usage from 5.8 GB to 1.8 GB through multi-worker document processing. Matched supplier documents against 600+ standards at ~96% reported accuracy.</p></div></Reveal>
-          <Reveal className="timeline-item"><div className="timeline-meta"><BriefcaseBusiness/><span>JAN — JUN 2026</span></div><div><small>HANKER ANALYTICS</small><h3>AI / ML Intern</h3><p>Reduced processing cost from $8–10 to $4–5 per run and raised test coverage from 90% to 98% across AI workflows.</p></div></Reveal>
-          <Reveal className="timeline-item"><div className="timeline-meta"><GraduationCap/><span>2023 — 2027</span></div><div><small>IIIT PUNE</small><h3>B.E. Information Technology</h3><p>CGPA 8.56 / 10. Building a strong foundation across software engineering, AI and systems.</p></div></Reveal>
+          <Reveal className="timeline-item">
+            <div className="timeline-meta">
+              <BriefcaseBusiness/>
+              <span>2026 — PRESENT</span>
+            </div>
+            <div>
+              <small>PARALLEL MINDS</small>
+              <h3>GenAI Intern</h3>
+              <ul className="points">
+                <li>Built supplier-specification matching against 600+ raw-material standards, at ~96% reported accuracy.</li>
+                <li>Cut memory from 5.8 GB to 1.8 GB with asynchronous multi-worker and multithreaded processing.</li>
+                <li>Added a 50 MB LRU cache for fuzzy and LLM search: cache hits fell from 1 s to 10 ms and LLM cost by ~70%.</li>
+                <li>Replicated external records every 24 hours, bringing query latency from 3–4 s to ~800 ms.</li>
+                <li>Integrated webhooks, Amazon SQS and Gemini on Vertex AI; prompt caching and model changes cut LLM cost ~30%.</li>
+              </ul>
+              <div className="tags stack">
+                <span>Python</span>
+                <span>AsyncIO</span>
+                <span>Multithreading</span>
+                <span>LRU caching</span>
+                <span>OCR</span>
+                <span>PostgreSQL</span>
+                <span>Webhooks</span>
+                <span>Celery</span>
+                <span>Redis</span>
+                <span>Amazon SQS</span>
+                <span>Gemini SDK</span>
+                <span>Vertex AI</span>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal className="timeline-item">
+            <div className="timeline-meta">
+              <BriefcaseBusiness/>
+              <span>JAN — JUN 2026</span>
+            </div>
+            <div>
+              <small>HANKER ANALYTICS</small>
+              <h3>AI / ML Intern</h3>
+              <ul className="points">
+                <li>Built Python and FastAPI processing workflows and REST APIs over PostgreSQL and MySQL.</li>
+                <li>Cut processing cost from $8–10 to $4–5 per run through model selection, caching and result reuse.</li>
+                <li>Automated graph generation from application logs, with updates in about 1.5 s.</li>
+                <li>Raised unit test coverage from 90% to 98% and removed dead code.</li>
+              </ul>
+              <div className="tags stack">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>REST APIs</span>
+                <span>React</span>
+                <span>PostgreSQL</span>
+                <span>LangGraph</span>
+                <span>Docker</span>
+                <span>Tool Orchestration</span>
+                <span>Caching</span>
+                <span>Unit testing</span>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal className="timeline-item">
+            <div className="timeline-meta">
+              <GraduationCap/>
+              <span>2023 — 2027</span>
+            </div>
+            <div>
+              <small>IIIT PUNE</small>
+              <h3>B.E. Information Technology</h3>
+              <p>CGPA 8.56 / 10. Building a strong foundation across software engineering, AI and systems.</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
