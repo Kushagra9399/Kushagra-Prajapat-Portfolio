@@ -28,4 +28,5 @@ footer{height:100px;padding:0 5vw;display:flex;align-items:center;gap:30px;borde
 .skill-row{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}.skill-row span{transition:.2s}.skill-row span:hover{background:var(--yellow);transform:translateY(-3px)}
 @media(max-width:900px){.show,.skill-row{grid-template-columns:1fr}.rail{display:none}.slot{min-height:auto;margin-bottom:28px;transform:none;opacity:1}}
 
-.skill-row{align-items:center}.skill-row h3{margin:0}.skill-row .tags{align-items:center}
+.skill-row{align-items:center}.skill-row h3{margin:0}.skill-row .tags{align-items:center}.points{padding-left:18px;line-height:1.7}.points li{margin-bottom:6px}.stack{margin-top:12px}.stack span{border:1px solid currentColor;border-radius:99px;padding:5px 11px;font-size:12px}.card .tags span{padding:4px 10px;font-size:11px}.deploy{font-size:13px;margin:10px 0 0}.screen{max-height:36vh}
+@media(max-height:700px){.term{min-height:104px;padding:8px 14px;line-height:1.6}.screen{max-height:30vh}.card{padding:14px}.card p,.card h3{margin-block:6px}}
