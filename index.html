@@ -1,13 +1,93 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpg" href="/portfolio_logo.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kushagra Prajapat Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kushagra Prajapat: AI systems and backend engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17122b;--panel:#221b3d;--ink:#f3efff;--mute:#aea4cf;--sun:#ffb627;--rose:#ff5d8f;--mint:#3ee6b0}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+canvas{position:fixed;inset:0;z-index:-1}
+nav,section,footer{max-width:1040px;margin:auto;padding:24px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav b{margin-right:auto}
+a{color:var(--mint)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);font-weight:800;padding-top:9vh;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:18px}h3{font-size:1.6rem;margin-bottom:6px}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:40px 0;border-top:1px solid #ffffff22}
+.demo{background:var(--panel);border-radius:28px 6px;padding:22px;min-height:230px}
+.tags{color:var(--sun);font-size:.9rem;margin:10px 0}
+button{font:600 1rem 'IBM Plex Sans',sans-serif;background:var(--sun);color:var(--bg);border:0;border-radius:99px;padding:10px 18px;margin:6px 6px 6px 0;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--mute);border-radius:10px;padding:10px}
+output{display:block;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--rose);color:var(--bg);border-radius:4px;padding:0 5px}
+.lanes i{display:block;height:14px;margin:8px 0;border-radius:9px;background:var(--mint);width:0}
+.wins{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.wins li{border:2px solid var(--mute);border-radius:99px;padding:8px 18px}
+.wins li:hover{border-color:var(--sun);transform:rotate(-2deg)}
+@media(max-width:760px){.sys{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wins li:hover{transform:none}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><b>Kushagra Prajapat</b><a href="#systems">Systems</a><a href="#work">Experience</a><a href="#wins">Achievements</a><a href="/resume.pdf">Résumé</a></nav>
+<section><h1>Don’t read my work. Run it.</h1>
+<p>I’m an AI systems and backend engineer in Pune. Each demo below lets you operate one idea from what I’ve built. Move your pointer to bend the field, click to send a pulse.</p>
+<p><a href="#systems">Start with the privacy gate</a></p></section>
+
+<section id="systems"><h2>Systems you can operate</h2>
+
+<div class="sys"><div><h3>Privacy Browser Agent</h3><p>Sensitive data is redacted in the browser before a model reasons about the page.</p><p class="tags">ONNX, WebGPU, FastAPI, observe–reason–act–verify</p><a href="https://github.com/Kushagra9399/Privacy_Browser_Extension">View the code</a></div>
+<div class="demo"><label for="pii">Type something private. It stays on this page.</label><input id="pii" value="Mail me at asha@example.com or call 98765 43210"><output id="safe" aria-live="polite"></output></div></div>
+
+<div class="sys"><div><h3>Agentic Commerce</h3><p>The agent can search and fill a cart, but it cannot order without your approval.</p><p class="tags">Groq tool calling, pgvector, Razorpay</p><a href="https://github.com/Kushagra9399/AI-Commerce-Agent">View the code</a></div>
+<div class="demo"><button id="add">Add headphones</button><button id="ok" disabled>Approve cart</button><button id="pay" disabled>Place order</button><output id="cart" aria-live="polite">Your cart is empty.</output></div></div>
+
+<div class="sys"><div><h3>Search that remembers</h3><p>At work, a 50 MB LRU cache took repeat lookups from 1 s to 10 ms. Ask twice and feel it.</p><p class="tags">LRU eviction, fuzzy and LLM search</p></div>
+<div class="demo"><button class="q">steel 304</button><button class="q">citric acid</button><button class="q">glycerin</button><output id="cache" aria-live="polite">This demo cache holds two results.</output></div></div>
+
+<div class="sys"><div><h3>MindGrade</h3><p>Evaluation calls run with bounded concurrency. Change the worker count and compare.</p><p class="tags">Gemini, AWS Bedrock, backoff, model fallback</p><a href="https://github.com/Kushagra9399/MindGrade_AI">View the code</a></div>
+<div class="demo lanes"><button data-w="1">1 worker</button><button data-w="2">2 workers</button><button data-w="4">4 workers</button><div id="lanes"></div><output id="time" aria-live="polite">Eight answers are waiting.</output></div></div>
+
+<p>Also built: <a href="https://github.com/Kushagra9399/AI_Learning">RPL skill assessment</a>, <a href="https://github.com/Kushagra9399/Neural-Network-Learning">neural network in NumPy</a>, <a href="https://github.com/Kushagra9399/Court_Judgement">court judgement retrieval</a>, <a href="https://github.com/Kushagra9399/VoxBridge">VoxBridge audio capture (in progress)</a>.</p></section>
+
+<section id="work"><h2>Experience</h2>
+<h3>GenAI Intern, Parallel Minds</h3><p>June 2026 to present. Memory cut from 5.8 GB to 1.8 GB with multi-worker processing; supplier-document matching against 600+ standards at about 96% reported accuracy.</p><br>
+<h3>AI/ML Intern, Hanker Analytics</h3><p>January to June 2026. Processing cost cut from $8–10 to $4–5 per run; test coverage raised from 90% to 98%.</p><br>
+<p>B.E. Information Technology, IIIT Pune, 2023–2027, CGPA 8.56/10.</p>
+<p class="tags">Python, Java, C++, JavaScript, FastAPI, LangGraph, RAG, MCP, PostgreSQL, DuckDB, AWS, Vertex AI, Docker</p></section>
+
+<section id="wins"><h2>Achievements</h2><ul class="wins">
+<li>AgentX hackathon winner</li><li>3× Unstop winner</li><li>FinTech Olympiad national finalist, top 70 of 70,000</li><li>Kaggle top 200, road accident risk</li><li>650+ LeetCode problems, max rating 1618</li><li>Reliance Foundation Scholar 2023</li><li>Google Cloud Professional Data Engineer</li><li>Oracle Generative AI Professional</li><li>Oracle Data Science Professional</li><li>Anthropic Introduction to MCP</li><li>Cisco Python Essentials 1 and 2</li></ul></section>
+
+<footer><h2>Build systems, not just demos.</h2><p><a href="mailto:kushagraprajapat9399@gmail.com">Email me</a>, or find me on <a href="https://github.com/Kushagra9399">GitHub</a>, <a href="https://www.linkedin.com/in/kushagra-prajapat-93107b271/">LinkedIn</a> and <a href="https://leetcode.com/u/Kushagra_Prajapat/">LeetCode</a>.</p></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+function redact(){const out=$('#safe');out.textContent='Model sees: ';
+ $('#pii').value.split(/([\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d -]{8,}\d)/).forEach((p,i)=>{
+  if(i%2){const m=document.createElement('mark');m.textContent=p.includes('@')?'EMAIL':'NUMBER';out.append(m)}else out.append(p)})}
+$('#pii').oninput=redact;redact();
+let items=0;const cart=t=>$('#cart').textContent=t;
+$('#add').onclick=()=>{items++;$('#ok').disabled=false;$('#pay').disabled=true;cart(items+' in cart. Approval needed.')};
+$('#ok').onclick=()=>{$('#pay').disabled=false;$('#ok').disabled=true;cart('Approved. Changing the cart will reset this.')};
+$('#pay').onclick=()=>{items=0;$('#pay').disabled=true;cart('Demo order placed. No money moved.')};
+let lru=[];all('.q').forEach(b=>b.onclick=()=>{const k=b.textContent,hit=lru.includes(k);
+ lru=[k,...lru.filter(x=>x!==k)].slice(0,2);$('#cache').textContent='Searching…';
+ setTimeout(()=>$('#cache').textContent=(hit?'Cache hit, 10 ms':'Cache miss, 1 s')+'\nCached: '+lru.join(', '),hit?10:1000)});
+let run=[];all('[data-w]').forEach(b=>b.onclick=()=>{const w=+b.dataset.w,box=$('#lanes');run.forEach(clearTimeout);run=[];box.innerHTML='<i></i>'.repeat(8);
+ [...box.children].forEach((bar,i)=>run.push(setTimeout(()=>{bar.style.transition='width .7s linear';bar.style.width='100%'},Math.floor(i/w)*700+30)));
+ $('#time').textContent=`8 tasks, ${w} at a time: ${Math.ceil(8/w)} rounds.`});
+const c=$('#bg'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,mx=-999,my=-999,pulses=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;if(calm)draw(0)}
+function draw(t){x.clearRect(0,0,W,H);
+ pulses=pulses.filter(p=>(p.r+=7)<700);
+ for(let row=0,y=20;y<H;y+=34,row++){x.beginPath();x.strokeStyle=['#ffb62730','#ff5d8f30','#3ee6b030'][row%3];x.lineWidth=1.5;
+  for(let px=0;px<=W+16;px+=16){let dy=Math.sin(px/140+t/1400+row)*7;const d=Math.hypot(px-mx,y-my);
+   if(d<160)dy+=(y<my?-1:1)*(160-d)*.3;
+   for(const p of pulses){const q=Math.abs(Math.hypot(px-p.x,y-p.y)-p.r);if(q<40)dy-=(40-q)*.5*(1-p.r/700)}
+   px?x.lineTo(px,y+dy):x.moveTo(px,y+dy)}x.stroke()}
+ if(!calm)requestAnimationFrame(draw)}
+addEventListener('resize',size);
+if(!calm){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerdown',e=>pulses.push({x:e.clientX,y:e.clientY,r:0}))}
+size();if(!calm)requestAnimationFrame(draw);
+</script></body></html>
