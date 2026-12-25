@@ -53,7 +53,7 @@ function App() {
         <img src="/logo.svg" alt="KP"/><span>KP<span className="brand-dot">.</span></span>
       </a>
       <div className="nav-links">
-        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a>
+        <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a>
       </div>
       <a className="nav-resume" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Résumé</a>
     </nav>
@@ -91,13 +91,8 @@ function App() {
         'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER','REACT','SQL','BASH','FLASK','MICROSERVICES','MULTITHREADING','WEBHOOKS','WEBGPU/WASM','GCP','AZURE','LINUX','CI/CD'
       ].map((skill, index) => <span key={`second-${skill}-${index}`} aria-hidden="true">{skill}<b>✦</b></span>))}</div></div>
 
-      <section className="section work" id="work">
-        <Reveal className="section-heading"><span>01 / PROJECTS</span><h2>Built to solve.<br/><em>Designed to scale.</em></h2></Reveal>
-        <Showcase />
-      </section>
-
-<section className="section experience" id="experience">
-        <Reveal className="section-heading"><span>02 / EXPERIENCE</span><h2>Where code met<br/><em>real-world impact.</em></h2></Reveal>
+      <section className="section experience" id="experience">
+        <Reveal className="section-heading"><span>01 / EXPERIENCE</span><h2>Where code met<br/><em>real-world impact.</em></h2></Reveal>
         <div className="timeline">
           <Reveal className="timeline-item">
             <div className="timeline-meta">
@@ -166,10 +161,20 @@ function App() {
             <div>
               <small>IIIT PUNE</small>
               <h3>B.E. Information Technology</h3>
-              <p>CGPA 8.56 / 10. Building a strong foundation across software engineering, AI and systems.</p>
+              <p>CGPA 8.56 / 10. </p>
+              <ul className="points">
+                <li>Building a strong foundation across software engineering, AI and systems.</li>
+                <li>Gained knowledge in machine learning and data analysis.</li>
+                <li>Participated in various coding competitions and hackathons.</li>
+              </ul>
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section className="section work" id="work">
+        <Reveal className="section-heading"><span>02 / PROJECTS</span><h2>Built to solve.<br/><em>Designed to scale.</em></h2></Reveal>
+        <Showcase />
       </section>
 
       <Skills />
@@ -234,7 +239,6 @@ function App() {
           </article>
         </div>
       </section>
-\n
 
       <section className="contact">
         <div className="contact-orb"><TerminalSquare/></div>
