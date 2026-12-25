@@ -9,7 +9,7 @@ import {
 const achievements = [
   ['01','AgentX','Hackathon Winner'],
   ['02','3×','Unstop Winner'],
-  ['03','Top 70','National Finalist, FinTech Olympiad 2025 (of 70,000)'],
+  ['03','Semifinalist','FinTech Olympiad 2025'],
   ['04','Top 200','Kaggle ML prediction: Road Accident Risk'],
 ]
 
@@ -33,8 +33,14 @@ function App() {
   },[])
 
   const copyEmail = async () => {
-    await navigator.clipboard?.writeText('kushagraprajapat9399@gmail.com')
-    setCopied(true); setTimeout(()=>setCopied(false),1800)
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText('kushagraprajapat9399@gmail.com')
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+    window.setTimeout(() => setCopied(false), 1800)
   }
 
   return <>
@@ -47,7 +53,7 @@ function App() {
         <img src="/logo.svg" alt="KP"/><span>KP<span className="brand-dot">.</span></span>
       </a>
       <div className="nav-links">
-        <a href="#work">Work</a><a href="#experience">About</a><a href="#achievements">Proof</a>
+        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">About</a><a href="#certifications">Certifications</a><a href="#achievements">Proof</a>
       </div>
       <a className="nav-resume" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Résumé</a>
     </nav>
@@ -168,8 +174,57 @@ function App() {
         </div>
       </section>
 
-      <section className="section achievements" id="achievements">
-        <Reveal className="section-heading"><span>03 / PROOF</span><h2>Small wins.<br/><em>Big momentum.</em></h2></Reveal>
+
+      <section className="section certifications" id="certifications">
+        <Reveal className="section-heading"><span>03 / CERTIFICATIONS</span><h2>Learning backed<br/><em>by credentials.</em></h2></Reveal>
+        <div className="cert-grid">
+          <article className="cert-card cert-featured">
+            <div className="cert-mark"><Cloud /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">GOOGLE CLOUD</span>
+              <h3>Professional Data Engineer</h3>
+              <p>Professional certification in designing, building and managing data-processing systems on Google Cloud.</p>
+              <a href="https://www.credly.com/badges/31bccd00-9d00-40e3-b22d-e5f645514315/public_url" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
+            </div>
+          </article>
+          <article className="cert-card">
+            <div className="cert-mark"><Award /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">ORACLE</span>
+              <h3>OCI Generative AI Professional</h3>
+              <p>Oracle Cloud Infrastructure · 2025</p>
+              <span className="cert-pending">Credential link not available</span>
+            </div>
+          </article>
+          <article className="cert-card">
+            <div className="cert-mark"><Database /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">ORACLE</span>
+              <h3>OCI Data Science Professional</h3>
+              <p>Oracle Cloud Infrastructure · 2025</p>
+              <span className="cert-pending">Credential link not available</span>
+            </div>
+          </article>
+          <article className="cert-card">
+            <div className="cert-mark"><Code2 /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">CISCO NETWORKING ACADEMY</span>
+              <h3>Python Essentials 1 &amp; 2</h3>
+              <p>Python programming foundations and practical programming concepts.</p>
+            </div>
+          </article>
+          <article className="cert-card">
+            <div className="cert-mark"><BrainCircuit /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">COURSERA · ANTHROPIC</span>
+              <h3>Model Context Protocol (MCP)</h3>
+              <p>Coursework covering the Model Context Protocol ecosystem.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+\n      <section className="section achievements" id="achievements">
+        <Reveal className="section-heading"><span>04 / PROOF</span><h2>Small wins.<br/><em>Big momentum.</em></h2></Reveal>
         <div className="proof-grid">
           {achievements.map(([no,value,label])=><motion.div className="proof-card" key={no} whileHover={{y:-8,rotate:-1}}><span>{no}</span><strong>{value}</strong><p>{label}</p><Trophy/></motion.div>)}
         </div>
