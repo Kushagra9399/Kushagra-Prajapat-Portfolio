@@ -80,9 +80,9 @@ function App() {
       </section>
 
       <div className="ticker" aria-label="Skills"><div>{[
-        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER'
+        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER','REACT','SQL','BASH','FLASK','MICROSERVICES','MULTITHREADING','WEBHOOKS','WEBGPU/WASM','GCP','AZURE','LINUX','CI/CD'
       ].map((skill, index) => <span key={`first-${skill}-${index}`}>{skill}<b>✦</b></span>).concat([
-        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER'
+        'PYTHON','LANGGRAPH','LANGCHAIN','RAG','MCP','FASTAPI','ASYNCIO','ONNX','POSTGRESQL','PGVECTOR','AWS','VERTEX AI','DOCKER','REACT','SQL','BASH','FLASK','MICROSERVICES','MULTITHREADING','WEBHOOKS','WEBGPU/WASM','GCP','AZURE','LINUX','CI/CD'
       ].map((skill, index) => <span key={`second-${skill}-${index}`} aria-hidden="true">{skill}<b>✦</b></span>))}</div></div>
 
       <section className="section work" id="work">
