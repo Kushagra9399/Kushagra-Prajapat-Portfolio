@@ -1,4 +1,4 @@
 # Portfolio
 
-I have used React in this project. In the portfolio my skills and projects are showcased here. You can see my porfolio on [Portfolio](https://kushagra-prajapat-portfolio.netlify.app/).
-The project is deployed on netfily.
+One page, no framework: everything is in `index.html`. Run `npm install` then `npm run dev`.
+The demos are browser-side illustrations, not the production systems.
