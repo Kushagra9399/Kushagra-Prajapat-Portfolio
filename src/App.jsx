@@ -221,20 +221,22 @@ function App() {
               <span className="cert-pending">Credential link not available</span>
             </div>
           </article>
-          <article className="cert-card">
+          <article className="cert-card cert-featured">
             <div className="cert-mark"><Code2 /></div>
             <div className="cert-copy">
               <span className="cert-issuer">CISCO NETWORKING ACADEMY</span>
               <h3>Python Essentials 1 &amp; 2</h3>
               <p>Python programming foundations and practical programming concepts.</p>
+              <a href="https://www.credly.com/badges/4f71fec1-cec1-4b5c-ad57-7db9fe3598a1/public_url" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
             </div>
           </article>
-          <article className="cert-card">
+          <article className="cert-card cert-featured">
             <div className="cert-mark"><BrainCircuit /></div>
             <div className="cert-copy">
               <span className="cert-issuer">COURSERA · ANTHROPIC</span>
               <h3>Model Context Protocol (MCP)</h3>
               <p>Coursework covering the Model Context Protocol ecosystem.</p>
+              <a href="https://www.coursera.org/account/accomplishments/verify/Y6S2OLQ6PZUC" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
             </div>
           </article>
         </div>
