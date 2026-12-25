@@ -53,7 +53,7 @@ function App() {
         <img src="/logo.svg" alt="KP"/><span>KP<span className="brand-dot">.</span></span>
       </a>
       <div className="nav-links">
-        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">About</a><a href="#certifications">Certifications</a><a href="#achievements">Proof</a>
+        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a>
       </div>
       <a className="nav-resume" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Résumé</a>
     </nav>
@@ -68,7 +68,7 @@ function App() {
           <h1><span>I build</span><br/><Typer /></h1>
           <p className="hero-lead">AI & backend engineer turning complex ideas into fast, reliable, and human-aware products.</p>
           <div className="hero-actions">
-            <a className="button-primary" href="#work">Explore my work <ArrowUpRight size={18}/></a>
+            <a className="button-primary" href="#work">Explore my projects <ArrowUpRight size={18}/></a>
             <button className="button-ghost" onClick={copyEmail}>{copied ? 'Email copied!' : 'Copy email'} <Mail size={17}/></button>
           </div>
         </motion.div>
@@ -92,13 +92,11 @@ function App() {
       ].map((skill, index) => <span key={`second-${skill}-${index}`} aria-hidden="true">{skill}<b>✦</b></span>))}</div></div>
 
       <section className="section work" id="work">
-        <Reveal className="section-heading"><span>01 / SELECTED WORK</span><h2>Built to solve.<br/><em>Designed to scale.</em></h2></Reveal>
+        <Reveal className="section-heading"><span>01 / PROJECTS</span><h2>Built to solve.<br/><em>Designed to scale.</em></h2></Reveal>
         <Showcase />
       </section>
 
-      <Skills />
-
-      <section className="section experience" id="experience">
+<section className="section experience" id="experience">
         <Reveal className="section-heading"><span>02 / EXPERIENCE</span><h2>Where code met<br/><em>real-world impact.</em></h2></Reveal>
         <div className="timeline">
           <Reveal className="timeline-item">
@@ -174,9 +172,22 @@ function App() {
         </div>
       </section>
 
+      <Skills />
+
+      <section className="section achievements" id="achievements">
+        <Reveal className="section-heading"><span>04 / ACHIEVEMENTS</span><h2>Small wins.<br/><em>Big momentum.</em></h2></Reveal>
+        <div className="proof-grid">
+          {achievements.map(([no,value,label])=><motion.div className="proof-card" key={no} whileHover={{y:-8,rotate:-1}}><span>{no}</span><strong>{value}</strong><p>{label}</p><Trophy/></motion.div>)}
+        </div>
+        <Reveal className="cert-strip">
+          <div><Medal/><b>650+</b><span>LeetCode problems</span></div>
+          <div><Trophy/><b>1618</b><span>Maximum rating</span></div>
+          <div><Award/><b>Reliance</b><span>Foundation Scholar '23</span></div>
+        </Reveal>
+      </section>
 
       <section className="section certifications" id="certifications">
-        <Reveal className="section-heading"><span>03 / CERTIFICATIONS</span><h2>Learning backed<br/><em>by credentials.</em></h2></Reveal>
+        <Reveal className="section-heading"><span>05 / CERTIFICATIONS</span><h2>Learning backed<br/><em>by credentials.</em></h2></Reveal>
         <div className="cert-grid">
           <article className="cert-card cert-featured">
             <div className="cert-mark"><Cloud /></div>
@@ -223,17 +234,7 @@ function App() {
           </article>
         </div>
       </section>
-\n      <section className="section achievements" id="achievements">
-        <Reveal className="section-heading"><span>04 / PROOF</span><h2>Small wins.<br/><em>Big momentum.</em></h2></Reveal>
-        <div className="proof-grid">
-          {achievements.map(([no,value,label])=><motion.div className="proof-card" key={no} whileHover={{y:-8,rotate:-1}}><span>{no}</span><strong>{value}</strong><p>{label}</p><Trophy/></motion.div>)}
-        </div>
-        <Reveal className="cert-strip">
-          <div><Medal/><b>650+</b><span>LeetCode problems</span></div>
-          <div><Trophy/><b>1618</b><span>Maximum rating</span></div>
-          <div><Award/><b>Reliance</b><span>Foundation Scholar '23</span></div>
-        </Reveal>
-      </section>
+\n
 
       <section className="contact">
         <div className="contact-orb"><TerminalSquare/></div>
