@@ -218,7 +218,7 @@ function App() {
               <span className="cert-issuer">ORACLE</span>
               <h3>OCI Generative AI Professional</h3>
               <p>Oracle Cloud Infrastructure · 2025</p>
-              <span className="cert-pending">Credential link not available</span>
+              <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=E6DAF341DE55A365A6AA91EDE614E410B1AF35D5636A0DCF23AA005BCD693C39" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
             </div>
           </article>
           <article className="cert-card">
@@ -227,7 +227,7 @@ function App() {
               <span className="cert-issuer">ORACLE</span>
               <h3>OCI Data Science Professional</h3>
               <p>Oracle Cloud Infrastructure · 2025</p>
-              <span className="cert-pending">Credential link not available</span>
+              <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=95254B74CED371D3BD24A3A36BC090447F8DD5FFBBEFA3043E461FEF8491768A" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
             </div>
           </article>
           <article className="cert-card cert-featured">
@@ -246,6 +246,15 @@ function App() {
               <h3>Model Context Protocol (MCP)</h3>
               <p>Coursework covering the Model Context Protocol ecosystem.</p>
               <a href="https://www.coursera.org/account/accomplishments/verify/Y6S2OLQ6PZUC" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
+            </div>
+          </article>
+          <article className="cert-card">
+            <div className="cert-mark"><BrainCircuit /></div>
+            <div className="cert-copy">
+              <span className="cert-issuer">COURSERA · IBM</span>
+              <h3>Python for Data Science & AI: Hands-On Development</h3>
+              <p>Python programming including numpy and pandas. Tools like Jupyter Notebook and Tableau.</p>
+              <a href="https://www.coursera.org/account/accomplishments/verify/6K46TJQ0TKR5" target="_blank" rel="noreferrer">Verify credential <ExternalLink size={14}/></a>
             </div>
           </article>
         </div>
