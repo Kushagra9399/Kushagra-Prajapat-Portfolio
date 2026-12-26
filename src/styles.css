@@ -115,3 +115,25 @@ footer{height:100px;padding:0 5vw;display:flex;align-items:center;gap:30px;borde
 :root[data-theme="dark"] ::selection{background:var(--yellow);color:#111}
 @media(max-width:900px){.nav-actions{gap:7px}.theme-toggle{padding:0 10px;min-height:38px}}
 @media(max-width:560px){.nav-actions{gap:6px}.theme-toggle{width:40px;padding:0}.theme-toggle span{display:none}.nav-resume{padding:9px 11px}}
+
+
+/* Dark-theme finishing pass: footer, link contrast and visible animated backdrop. */
+:root[data-theme="dark"] footer{background:#08090b;color:#f1efe8;border-top-color:rgba(241,239,232,.22)}
+:root[data-theme="dark"] footer p{color:#a9abb2}
+:root[data-theme="dark"] footer a{color:#f1efe8;transition:color .2s ease,opacity .2s ease}
+:root[data-theme="dark"] footer a:hover,:root[data-theme="dark"] footer a:focus-visible{color:var(--red);opacity:1}
+:root[data-theme="dark"] .nav-links a,:root[data-theme="dark"] .hero-footer a,:root[data-theme="dark"] .project-link,:root[data-theme="dark"] .cert-copy a{color:var(--ink)}
+:root[data-theme="dark"] .nav-links a:hover{color:var(--red)}
+:root[data-theme="dark"] .project-link{border-color:var(--line)}
+:root[data-theme="dark"] .links a{background:#e9e5dc;color:#151619;border-color:#e9e5dc;box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+:root[data-theme="dark"] .links a:nth-child(2){background:transparent;color:#f1efe8;border-color:rgba(241,239,232,.65)}
+:root[data-theme="dark"] .links a:hover,:root[data-theme="dark"] .links a:focus-visible{background:var(--yellow);color:#151619;border-color:var(--yellow);box-shadow:4px 4px 0 var(--red)}
+:root[data-theme="dark"] .links a:nth-child(2):hover,:root[data-theme="dark"] .links a:nth-child(2):focus-visible{background:#49302e;color:#fff;border-color:#49302e}
+:root[data-theme="dark"] .rail button{color:var(--ink)}
+:root[data-theme="dark"] .rail button:hover,:root[data-theme="dark"] .rail button:focus-visible{background:rgba(238,234,226,.09)}
+:root[data-theme="dark"] .term{border-color:rgba(238,234,226,.3);box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+:root[data-theme="dark"] .card{border-color:rgba(238,234,226,.38)}
+:root[data-theme="dark"] .backdrop{opacity:.9}
+.backdrop{z-index:0;opacity:.62}
+.nav,main,footer{position:relative;z-index:1}
+.grain{z-index:99}
