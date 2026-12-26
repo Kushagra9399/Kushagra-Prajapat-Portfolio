@@ -29,9 +29,11 @@ export function Backdrop() {
       pts.forEach((p,i) => {
         p.x=(p.x+p.vx+W)%W; p.y=(p.y+p.vy+H)%H
         if(Math.hypot(p.vx,p.vy)>.8){p.vx*=.95;p.vy*=.95}
-        x.fillStyle='rgba(23,23,24,.45)'; x.fillRect(p.x-1.5,p.y-1.5,3,3)
-        for(let j=i+1;j<pts.length;j++) line(p,pts[j],120,'23,23,24')
-        line(p,m,200,'237,77,67') })
+        const dark = document.documentElement.dataset.theme === 'dark'
+        const particleRgb = dark ? '238,234,226' : '23,23,24'
+        x.fillStyle=dark ? 'rgba(238,234,226,.62)' : 'rgba(23,23,24,.48)'; x.fillRect(p.x-1.5,p.y-1.5,3,3)
+        for(let j=i+1;j<pts.length;j++) line(p,pts[j],145,particleRgb)
+        line(p,m,210,'237,77,67') })
       if(!still) raf=requestAnimationFrame(draw) }
     size(); draw()
     addEventListener('resize',size); addEventListener('pointermove',move); addEventListener('pointerdown',burst)
