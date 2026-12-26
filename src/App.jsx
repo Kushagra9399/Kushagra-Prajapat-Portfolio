@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import {
   ArrowUpRight, Mail, Download, Trophy, Medal,
   Code2, Database, Cloud, BrainCircuit, TerminalSquare, ExternalLink,
-  MapPin, BriefcaseBusiness, GraduationCap, Award
+  MapPin, BriefcaseBusiness, GraduationCap, Award, Sun, Moon
 } from 'lucide-react'
 
 const achievements = [
@@ -24,8 +24,17 @@ function Reveal({children, className=''}) {
 function App() {
   const [copied, setCopied] = useState(false)
   const [time, setTime] = useState('')
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light' }
+    catch { return 'light' }
+  })
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress,{stiffness:120,damping:30})
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('portfolio-theme', theme) } catch {}
+  }, [theme])
 
   useEffect(() => {
     const tick = () => setTime(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' IST')
@@ -55,7 +64,7 @@ function App() {
       <div className="nav-links">
         <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#certifications">Certifications</a>
       </div>
-      <a className="nav-resume" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Résumé</a>
+      <div className="nav-actions"><button className="theme-toggle" type="button" onClick={() => setTheme(current => current === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} aria-pressed={theme === 'dark'}>{theme === 'light' ? <Moon size={15}/> : <Sun size={15}/>}<span>{theme === 'light' ? 'Dark' : 'Light'} mode</span></button><a className="nav-resume" href="/resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Résumé</a></div>
     </nav>
 
     <main id="top">
